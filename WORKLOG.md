@@ -43,7 +43,14 @@ Newest first.
   the repo copy (gh-pages never touches dotfiles). Removed in a plumbing commit
   on local `gh-pages` (affc6df); Siggie pushes.
 - Makefile/package.json changes need porting to dmvd (in-app/apps/dmvd; the
-  patch applies cleanly there, not to the older standalone clone).
+  patch applies cleanly there, not to the older standalone clone, which lacks
+  5e3fee0). Siggie is doing that in a separate in-app session; regenerate the
+  patch with `git show 2a4a467 -- Makefile package.json`.
+- Outcome: Siggie pushed and ran `make deploy`; both guard paths behaved
+  (refused on a dirty tree, then "Nothing to publish"). The "Deployed" path is
+  still unexercised.
+- Dependabot reports 42 alerts on main. `npm audit --omit=dev` finds 0, so all
+  are in dev tooling and can't reach the static site; left alone.
 
 
 ---
