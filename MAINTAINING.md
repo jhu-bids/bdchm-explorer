@@ -130,6 +130,15 @@ git push origin HEAD
 make sync-review
 ```
 
+**The first time you do this**, check that the sync left your change alone. The
+morning after you push (the sync runs at 07:00 UTC), open the Actions tab,
+click **Schema sync**, open the newest run, then the **sync** job. The step
+"Skip if a maintainer has pushed to the open sync PR" should say *Open sync PR
+has maintainer commits*, and the steps after it should be skipped. Then check
+that your commit is still listed on the PR's **Commits** tab. If it isn't, your
+change is still on your computer; tell Siggie before merging. Once this has
+worked, delete this paragraph.
+
 ### 3. Look at the app
 
 The tests don't catch everything: an upstream rename once left a class with no
