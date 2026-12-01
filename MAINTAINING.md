@@ -118,8 +118,9 @@ The first run takes a few minutes longer while uv sets up Python.
 
 If nothing needs a code change, go to step 3.
 
-If something does, make the change on the PR's branch and merge it the same
-day, since the next daily run rewrites that branch if upstream has moved again:
+If something does, make the change on the PR's branch. Once you've pushed to
+it, the daily sync leaves that PR alone until it's merged; if upstream changes
+again in the meantime, the next sync after the merge opens a new PR.
 
 ```
 make sync-checkout

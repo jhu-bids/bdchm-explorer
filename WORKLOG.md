@@ -8,6 +8,32 @@ Newest first.
 
 
 ---
+## 2026-12-01 — Sync PR no longer wipes maintainer fixes
+
+- MAINTAINING.md said to merge fixes to the sync PR "the same day, since the
+  next daily run rewrites that branch if upstream has moved again". Wrong on
+  both counts. Read create-pull-request v7 `src/create-or-update-branch.ts`
+  (≈L297-323): it resets the branch whenever it differs from a fresh
+  regeneration. `--check` compares main's pin to upstream, so main stays
+  "behind" every day until the PR merges, and every run resets the branch. A
+  pushed fix survived only until the next 07:00 UTC run, whether or not
+  upstream moved.
+- Options offered: (1) fix on a separate branch/PR, close the bot PR by hand;
+  (2) workflow skips when the open PR has non-bot commits; (3) a `hold` label.
+  Siggie chose 2: no deadline, nothing to remember, MAINTAINING steps unchanged.
+  Cost: a held PR doesn't follow upstream. The run after the merge sees main
+  behind and opens a new PR.
+- The guard matches on **committer**, not author. 8f71aa8 (bot commit) has
+  author = Sigfried (scheduled runs use the workflow's actor) and committer =
+  github-actions[bot].
+- It only counts an **open** PR. origin/schema-sync/upstream-update still
+  holds 8f71aa8 after PR #1 was squash-merged (6c8c198) and the branch was
+  never deleted. A squash-merged human commit would otherwise block every
+  future sync. Guard's gh/git logic is untested in CI. Only the `git log | grep`
+  part was dry-run locally, against the current branch (no non-bot commits).
+
+
+---
 ## 2026-11-23 — Siggie walked MAINTAINING.md on a real sync PR (#1)
 
 - Setup: 1003725 rolled the schema back one sync so the Action would open a PR.
