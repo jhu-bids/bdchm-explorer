@@ -8,6 +8,28 @@ Newest first.
 
 
 ---
+## 2026-12-02 — Doc cleanup pass
+
+- Counts re-measured after the 2026-11 sync: 54 enums (README said 52, already
+  stale before the sync, which had 53), 332 slots (was 337), 821 tests in 58
+  files (README said 500/40), lint baseline 29 errors (CLAUDE.md said 33). The
+  "about 19 exceptions, 149 edges" ownership figure in README was not
+  re-checked.
+- Moved out of docs/CLAUDE.md: `tsc -b` caught 4 errors one session and 46
+  when introduced; the stale-union cases were `'own-flip'` leaving
+  `OwnershipVerdict` and `MergeMode` `'full'`→`'bend'`; `git add -A` put ~1128
+  lines of implementation into docs-only commit `b17db08`; the
+  measure-first rule came from four bad guesses in one session ("context nodes
+  shouldn't merge", "DimensionalObservation narrows observation_type").
+  Dropped the `devError()` "future" note: it was never built and nothing
+  tracks it.
+- README's "node 22+, default node is v16" warning was from before `.nvmrc`
+  pinned 24; replaced with the Node 24/26 facts.
+- TASKS `style-config` cited `project_dark_mode_off`, an old auto-memory note
+  that no longer exists anywhere; reference removed.
+- Link checker now covers MAINTAINING.md too.
+
+---
 ## 2026-12-01 — Sync PR no longer wipes maintainer fixes
 
 - MAINTAINING.md said to merge fixes to the sync PR "the same day, since the
